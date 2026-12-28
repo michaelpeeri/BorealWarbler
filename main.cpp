@@ -1,7 +1,11 @@
 #include <chrono>
 #include <modm/board.hpp>
 #include <modm/architecture/interface/delay.hpp>
+#include <modm_lwip.hpp>
 #include <tusb.h>
+
+#include "tcp_echo.h"
+#include "usb_network.h"
 
 using namespace std::chrono_literals;
 
@@ -12,7 +16,11 @@ main()
     Board::initializeUsb();
     tusb_init();
 
-    // Blink pattern durations in ms; the loop must keep running so tud_task() can service USB
+    modm::lwip::initialize();
+    usb_network_init();
+    tcp_echo_init();
+
+    // Blink pattern durations in ms; the loop must keep running so USB and lwIP are serviced
     constexpr uint32_t blink_ms[] = {150, 150, 150, 550};
     uint32_t phase = 0;
     uint32_t elapsed = 0;
@@ -21,6 +29,9 @@ main()
     while (true)
     {
         tud_task();
+        usb_network_task();
+        modm::lwip::processTimeouts();
+        tcp_echo_task();
         modm::delay(1ms);
 
         if (++elapsed >= blink_ms[phase])

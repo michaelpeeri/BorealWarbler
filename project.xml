@@ -18,5 +18,6 @@
     <module>modm:ext:tinyusb:device:ncm</module>
     <module>modm:build:scons</module>
     <module>modm:platform:core</module>
+    <module>modm:ext:lwip</module>
   </modules>
 </library>

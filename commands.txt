@@ -6,3 +6,23 @@ docker run --rm -v "$(pwd)":/workspace modm-stm32h5:latest arm-none-eabi-objcopy
 
 # Program device using DFU
 dfu-util -a 0 -s 0x08000000:leave -D build/stm32h5/scons-release/workspace.bin
+
+# NetworkManager configuration for hard-coded link (no DHCP)
+sudo nmcli connection add type ethernet con-name modm-ncm \
+  ifname enx020000000001 \
+  802-3-ethernet.mac-address 02:00:00:00:00:01 \
+  ipv4.method manual ipv4.addresses 192.168.7.2/24 \
+  ipv4.never-default yes \
+  ipv6.method disabled \
+  connection.autoconnect yes
+
+# ipv4.method manual sets the static address with no DHCP.
+# ipv4.never-default yes keeps this link from becoming the default route. It matters here because tun0 and wlo1 are active.
+# ipv6.method disabled removes the IPv6 link-local noise from the link.
+# connection.autoconnect yes applies the address automatically whenever the board is plugged in.
+
+#sudo nmcli device set enx020000000001 managed yes
+#sudo nmcli connection up modm-ncm
+#ip addr show enx020000000001
+#ping -c 3 192.168.7.1
+#nc 192.168.7.1 5000
