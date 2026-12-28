@@ -1,0 +1,22 @@
+<library>
+  <repositories>
+    <repository>
+      <path>/opt/modm/repo.lb</path>
+    </repository>
+  </repositories>
+  <options>
+    <option name="modm:target">stm32h523cet6</option>
+    <option name="modm:build:build.path">build/stm32h5</option>
+    <option name="modm:build:scons:include_sconstruct">False</option>
+  </options>
+  <modules>
+    <module>modm:board</module>
+    <module>modm:board:weact-h523ce</module>
+    <module>modm:architecture</module>
+    <module>modm:platform:gpio</module>
+    <module>modm:platform:clock</module>
+    <module>modm:ext:tinyusb:device:ncm</module>
+    <module>modm:build:scons</module>
+    <module>modm:platform:core</module>
+  </modules>
+</library>

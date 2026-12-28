@@ -1,0 +1,8 @@
+# docker/snap permissions workaround
+sudo chgrp docker /run/docker.sock
+
+# Convert binary from ELF format
+docker run --rm -v "$(pwd)":/workspace modm-stm32h5:latest arm-none-eabi-objcopy -O binary /workspace/build/stm32h5/scons-release/workspace.elf /workspace/build/stm32h5/scons-release/workspace.bin
+
+# Program device using DFU
+dfu-util -a 0 -s 0x08000000:leave -D build/stm32h5/scons-release/workspace.bin
