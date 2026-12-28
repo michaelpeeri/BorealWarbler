@@ -9,6 +9,8 @@
 
 using namespace std::chrono_literals;
 
+static_assert(__cplusplus >= 202302L, "C++23 or newer is required");
+
 int
 main()
 {
