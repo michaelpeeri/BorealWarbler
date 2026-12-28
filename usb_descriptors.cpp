@@ -29,7 +29,9 @@ enum {
 
 #define NCM_CONFIG_TOTAL_LEN (TUD_CONFIG_DESC_LEN + TUD_CDC_NCM_DESC_LEN)
 
-extern uint8_t tusb_get_device_serial(uint16_t *serial_str);
+extern "C" {
+uint8_t tusb_get_device_serial(uint16_t *serial_str);
+}
 
 static tusb_desc_device_t const desc_device = {
 	.bLength            = sizeof(tusb_desc_device_t),

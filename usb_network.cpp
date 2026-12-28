@@ -16,10 +16,9 @@
 #define NET_MTU     1500
 #define TX_QUEUE_LEN 8
 
-uint8_t tud_network_mac_address[6] = {0x02, 0x00, 0x00, 0x00, 0x00, 0x01};
-
-/* The host interface takes tud_network_mac_address, so the MCU side needs its own. */
-static const uint8_t device_mac[ETH_HWADDR_LEN] = {0x02, 0x00, 0x00, 0x00, 0x00, 0x02};
+/* Hard-coded mac addresses for the host and MCU */
+uint8_t              tud_network_mac_address[6]             = {0x02, 0x00, 0x00, 0x00, 0x00, 0x01};   // follow type as defined elsewhere
+static const uint8_t tud_device_mac_address[ETH_HWADDR_LEN] = {0x02, 0x00, 0x00, 0x00, 0x00, 0x02};
 
 static struct netif netif_data;
 static bool link_up;
@@ -58,7 +57,7 @@ netif_init_cb(struct netif *netif)
 	netif->name[1] = '0';
 	netif->mtu = NET_MTU;
 	netif->hwaddr_len = ETH_HWADDR_LEN;
-	memcpy(netif->hwaddr, device_mac, ETH_HWADDR_LEN);
+	memcpy(netif->hwaddr, tud_device_mac_address, ETH_HWADDR_LEN);
 	netif->output = etharp_output;
 	netif->linkoutput = linkoutput;
 	netif->flags = NETIF_FLAG_BROADCAST | NETIF_FLAG_ETHARP;
