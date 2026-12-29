@@ -4,6 +4,7 @@
 #include <modm_lwip.hpp>
 #include <tusb.h>
 
+#include "et_smoke_test.h"
 #include "tcp_echo.h"
 #include "usb_network.h"
 
@@ -15,6 +16,17 @@ int
 main()
 {
     Board::initialize();
+
+    if (!et_smoke_test())
+    {
+        // Fast blink forever so a failed ExecuTorch check is visible on the board
+        while (true)
+        {
+            Board::Led::toggle();
+            modm::delay(50ms);
+        }
+    }
+
     Board::initializeUsb();
     tusb_init();
 

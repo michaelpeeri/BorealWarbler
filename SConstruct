@@ -35,7 +35,28 @@ libraries = env.SConscript(dirs=generated_paths, exports="env")
 env.Alias("library", libraries)
 
 env.Append(CPPPATH=abspath("."))
-ignored = [".lbuild_cache", env["CONFIG_BUILD_BASE"]] + generated_paths
+
+# ExecuTorch, built by build-executorch.sh. The defines must match that build
+# (see build/executorch-stm32h5/compile_commands.json), since they change the
+# ABI of the ExecuTorch headers.
+et_source = "/opt/executorch"
+et_build = abspath("build/executorch-stm32h5")
+env.Append(CPPPATH=[
+    et_source,
+    join(et_source, "executorch/runtime/core/portable_type/c10"),
+    join(et_build, "include"),
+])
+env.Append(CPPDEFINES=[
+    "C10_USING_CUSTOM_GENERATED_MACROS",
+    "ET_ENABLE_DEPRECATED_CONSTANT_BUFFER=0",
+    "ET_ENABLE_PROGRAM_VERIFICATION=0",
+    "ET_LOG_ENABLED=0",
+    "ET_MIN_LOG_LEVEL=Info",
+])
+env.Append(LIBPATH=[et_build])
+env.Append(LIBS=["executorch_core"])
+
+ignored = [".lbuild_cache", env["CONFIG_BUILD_BASE"], et_build] + generated_paths
 sources = []
 # Finding application sources
 sources += env.FindSourceFiles(".", ignorePaths=ignored)
